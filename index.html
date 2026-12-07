@@ -52,7 +52,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
-.tb{background:none;border:2px solid var(--ln);color:var(--fg);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
+.tb{background:none;border:2px solid var(--ln);color:var(--fg);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0}.tb svg{width:18px;height:18px;display:block}
 .nv nav{gap:20px}.bt.sm{padding:8px 16px;font-size:14px;cursor:pointer}
 .fq{max-width:820px}details{border-top:1px solid var(--ln);padding:22px 0}details:last-child{border-bottom:1px solid var(--ln)}
 summary{cursor:pointer;font-size:clamp(18px,3vw,24px);font-weight:700;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -120,7 +120,8 @@ var $=function(s){return document.querySelector(s)},R=document.documentElement,S
 try{S=JSON.parse($('#data').textContent)}catch(e){}
 try{var th=localStorage.getItem('th');if(th)R.setAttribute('data-theme',th)}catch(e){}
 function cur(){return R.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function ico(){$('#tg').textContent=cur()==='dark'?'☀':'☾'}
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+function ico(){if(cur()==='dark')$('#tg').innerHTML=SUN;else $('#tg').textContent='☾'}
 $('#tg').addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('th',n)}catch(e){}ico()});ico();
 try{$('#y').textContent=new Date().getFullYear()}catch(e){}
 var rv=[].slice.call(document.querySelectorAll('.rv'));
