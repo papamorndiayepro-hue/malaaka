@@ -1,0 +1,9 @@
+malaaka mi — pack
+site/index.html : le site portfolio (ouvrir avec un navigateur, garder le dossier images à côté).
+affiches/ : 3 affiches PNG + PDF.
+videos/ : vidéo de présentation de 1 minute (français et anglais).
+logos/ : logos en PNG transparent et fichiers d'origine.
+
+Note : l'espace admin (5 clics sur le copyright) ne fonctionne que sur le site publié dans Claude.
+Pour mettre le site en ligne ailleurs, déposez le dossier site/ chez un hébergeur (Netlify, GitHub Pages...).
+Pour ajouter un projet dans cette version, modifiez la liste dans la balise <script id="data"> de index.html.
